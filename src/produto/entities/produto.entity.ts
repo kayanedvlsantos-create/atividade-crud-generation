@@ -1,5 +1,6 @@
 import { IsNotEmpty } from "class-validator";
-import { Column, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Column, Entity, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
+import { Categoria } from "../../categoria/entities/categoria.entity";
 
 @Entity({ name: 'tb_produtos' }) // Cria uma tabela chamada 'tb_produtos' no banco de dados
 export class Produto {
@@ -21,4 +22,10 @@ export class Produto {
 
     @UpdateDateColumn() // Cria uma coluna chamada 'data' do tipo date, que é atualizada automaticamente quando o registro é modificado
     data!: Date;
+
+    @ManyToOne(() => Categoria, (categoria) => categoria.produtos, {  // Cria um relacionamento ManyToOne com a entidade Categoria, onde um produto pertence a uma categoria.
+    onDelete: 'CASCADE' // Define a ação de exclusão em cascata, ou seja, quando uma categoria for excluída, todos os produtos relacionados a essa categoria também serão excluídos.
+    })
+    categoria!: Categoria; // Define a propriedade 'categoria' do tipo Categoria, que representa a categoria à qual o produto pertence.
+
 }
